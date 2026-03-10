@@ -1,0 +1,22 @@
+[Unit]
+Description=ReadyAI Miner (SN33)
+After=network.target
+
+[Service]
+Type=simple
+User=REPLACE_WITH_YOUR_USERNAME
+WorkingDirectory=/home/REPLACE_WITH_YOUR_USERNAME/readyai-miner/bittensor-conversation-genome-project
+Environment="PATH=/home/REPLACE_WITH_YOUR_USERNAME/readyai-miner/bittensor-conversation-genome-project/venv/bin"
+Environment="VENICE_API_KEY=REPLACE_WITH_YOUR_VENICE_KEY"
+Environment="LLM_TYPE_OVERRIDE=venice"
+Environment="VENICE_MODEL=claude-opus-45"
+Environment="CGP_API_READ_HOST=https://api.conversations.xyz"
+Environment="CGP_API_READ_PORT=443"
+Environment="CGP_API_WRITE_HOST=https://db.conversations.xyz"
+Environment="CGP_API_WRITE_PORT=443"
+ExecStart=/home/REPLACE_WITH_YOUR_USERNAME/readyai-miner/bittensor-conversation-genome-project/venv/bin/python neurons/miner.py --netuid 33 --wallet.name miner --wallet.hotkey default --wallet.path /home/REPLACE_WITH_YOUR_USERNAME/.bittensor/wallets --subtensor.network finney --axon.port 60000
+Restart=always
+RestartSec=10
+
+[Install]
+WantedBy=multi-user.target

@@ -21,6 +21,10 @@ def get_llm_backend(llm_type_override=None) -> LlmLib:
     elif llm_type_override == "groq":
         from .llm_groq import LlmGroq
         return LlmGroq()
-    
+
+    elif llm_type_override == "venice":
+        from .llm_venice import LlmVenice
+        return LlmVenice()
+
     else:
         raise ValueError(f"Unsupported LLM_PROVIDER: {llm_type_override}")
